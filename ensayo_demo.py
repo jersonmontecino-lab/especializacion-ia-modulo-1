@@ -2,6 +2,7 @@ import argparse
 import os
 import subprocess
 import sys
+import socket
 import time
 from pathlib import Path
 
@@ -40,21 +41,25 @@ def probar(base):
 
 def ejecutar():
     inicio = time.monotonic()
+    with socket.socket() as prueba:
+        prueba.bind(("127.0.0.1", 0))
+        puerto = str(prueba.getsockname()[1])
+    base = "http://127.0.0.1:" + puerto
     proceso = subprocess.Popen([sys.executable, "-m", "uvicorn", "servicio.main:app",
-                                "--host", "127.0.0.1", "--port", "8000", "--log-level", "error"],
+                                "--host", "127.0.0.1", "--port", puerto, "--log-level", "error"],
                                env={**os.environ, "MODO": "local"})
     try:
         for _ in range(100):
             if proceso.poll() is not None:
                 raise RuntimeError("No se pudo iniciar la API.")
             try:
-                if requests.get("http://127.0.0.1:8000/salud", timeout=1).ok:
+                if requests.get(base + "/salud", timeout=1).ok:
                     break
             except requests.ConnectionError:
                 time.sleep(0.1)
         else:
             raise RuntimeError("El servidor no respondió.")
-        texto = probar("http://127.0.0.1:8000")
+        texto = probar(base)
         segundos = time.monotonic() - inicio
         if segundos >= 120:
             raise RuntimeError("La demostración superó el límite.")
