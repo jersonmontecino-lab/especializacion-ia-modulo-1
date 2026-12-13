@@ -12,6 +12,7 @@ El proyecto empezó con una consulta a Gemini por terminal. En el segundo módul
 | 2.1 | Reintentos, costo y errores | [Cliente](cliente.py) y [pruebas](test_cliente.py) |
 | 2.2 | Cinco respuestas reales comparadas con sus referencias | [Resultados y límites](docs/evaluacion.md) |
 | 2.3 | Despachos, cambios y consultas ambiguas | [Rutas y ejemplos](docs/rutas.md) |
+| 2.4 | Memoria y límites de las herramientas | [Ejemplo de una sesión](docs/autonomia.md) |
 
 Para empezar, sigue la [instalación](#instalación). Para repetir todas las pruebas locales ejecuta `python -m pytest -q` desde la carpeta principal. Solo necesitas una clave para las consultas reales.
 
