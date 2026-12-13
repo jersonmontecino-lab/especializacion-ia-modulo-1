@@ -17,6 +17,7 @@ El proyecto empezó con una consulta a Gemini por terminal. En el segundo módul
 | 2.6 | Elección de estrategia | [Comparación y ejemplos](docs/personalizacion.md) |
 | 2.7 | Control de riesgos y revisión humana | [Matriz y pruebas](docs/riesgos.md) |
 | Gate 2 | Consulta con dos fuentes | [Ejecución y comprobaciones](docs/gate2.md) |
+| 3.1 | Diseño y planificación | [Requisitos y criterios de aceptación](docs/diseno.md) |
 
 Para empezar, sigue la [instalación](#instalación). Para repetir todas las pruebas locales ejecuta `python -m pytest -q` desde la carpeta principal. Solo necesitas una clave para las consultas reales.
 
