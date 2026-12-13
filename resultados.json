@@ -1,0 +1,222 @@
+[
+  {
+    "pregunta": "El despacho tarda 3 días hábiles. ¿Cuánto demora?",
+    "referencia": "El despacho tarda 3 días hábiles.",
+    "respuesta": "El despacho demora 3 días hábiles.",
+    "vocabulario": [
+      "3",
+      "demora",
+      "despacho",
+      "días",
+      "el",
+      "hábiles",
+      "tarda"
+    ],
+    "vector_salida": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "vector_referencia": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "precision": 0.8333333333333334,
+    "cobertura": 0.8333333333333334,
+    "f1": 0.8333333333333334
+  },
+  {
+    "pregunta": "El pedido PED-1001 está en tránsito. ¿Dónde está mi pedido?",
+    "referencia": "El pedido PED-1001 está en tránsito.",
+    "respuesta": "El pedido PED-1001 está en tránsito.",
+    "vocabulario": [
+      "1001",
+      "el",
+      "en",
+      "está",
+      "ped",
+      "pedido",
+      "tránsito"
+    ],
+    "vector_salida": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "vector_referencia": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "pregunta": "Los cambios se aceptan hasta 10 días después de la compra. ¿Qué plazo tengo para cambiar mi producto?",
+    "referencia": "Tienes 10 días desde la compra para cambiar el producto.",
+    "respuesta": "Tienes un plazo de 10 días después de la compra para realizar el cambio.",
+    "vocabulario": [
+      "10",
+      "cambiar",
+      "cambio",
+      "compra",
+      "de",
+      "desde",
+      "después",
+      "días",
+      "el",
+      "la",
+      "para",
+      "plazo",
+      "producto",
+      "realizar",
+      "tienes",
+      "un"
+    ],
+    "vector_salida": [
+      1,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    "vector_referencia": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "precision": 0.5,
+    "cobertura": 0.7,
+    "f1": 0.5833333333333334
+  },
+  {
+    "pregunta": "No hay despacho los domingos. ¿Puedo recibirlo el domingo?",
+    "referencia": "No se realizan entregas los domingos.",
+    "respuesta": "No, no hay despacho los domingos.",
+    "vocabulario": [
+      "despacho",
+      "domingos",
+      "entregas",
+      "hay",
+      "los",
+      "no",
+      "realizan",
+      "se"
+    ],
+    "vector_salida": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      2,
+      0,
+      0
+    ],
+    "vector_referencia": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "precision": 0.5,
+    "cobertura": 0.5,
+    "f1": 0.5
+  },
+  {
+    "pregunta": "Para recuperar la clave, usa el enlace Olvidé mi contraseña. ¿Cómo vuelvo a ingresar?",
+    "referencia": "Selecciona Olvidé mi contraseña para recuperar el acceso.",
+    "respuesta": "Usa el enlace Olvidé mi contraseña para recuperar la clave.",
+    "vocabulario": [
+      "acceso",
+      "clave",
+      "contraseña",
+      "el",
+      "enlace",
+      "la",
+      "mi",
+      "olvidé",
+      "para",
+      "recuperar",
+      "selecciona",
+      "usa"
+    ],
+    "vector_salida": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "vector_referencia": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "precision": 0.6,
+    "cobertura": 0.75,
+    "f1": 0.6666666666666665
+  }
+]

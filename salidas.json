@@ -1,0 +1,27 @@
+[
+  {
+    "pregunta": "El despacho tarda 3 días hábiles. ¿Cuánto demora?",
+    "referencia": "El despacho tarda 3 días hábiles.",
+    "respuesta": "El despacho demora 3 días hábiles."
+  },
+  {
+    "pregunta": "El pedido PED-1001 está en tránsito. ¿Dónde está mi pedido?",
+    "referencia": "El pedido PED-1001 está en tránsito.",
+    "respuesta": "El pedido PED-1001 está en tránsito."
+  },
+  {
+    "pregunta": "Los cambios se aceptan hasta 10 días después de la compra. ¿Qué plazo tengo para cambiar mi producto?",
+    "referencia": "Tienes 10 días desde la compra para cambiar el producto.",
+    "respuesta": "Tienes un plazo de 10 días después de la compra para realizar el cambio."
+  },
+  {
+    "pregunta": "No hay despacho los domingos. ¿Puedo recibirlo el domingo?",
+    "referencia": "No se realizan entregas los domingos.",
+    "respuesta": "No, no hay despacho los domingos."
+  },
+  {
+    "pregunta": "Para recuperar la clave, usa el enlace Olvidé mi contraseña. ¿Cómo vuelvo a ingresar?",
+    "referencia": "Selecciona Olvidé mi contraseña para recuperar el acceso.",
+    "respuesta": "Usa el enlace Olvidé mi contraseña para recuperar la clave."
+  }
+]
