@@ -26,7 +26,7 @@ Esta demostración usa el manual local sin credenciales. Para instalar en Python
 | 2.6 | Elección de estrategia | [Decisión del bloque 30](decision_personalizacion.md) |
 | 2.7 | [Supervisión de versiones](grafo_supervision.py) | [Matriz y pruebas](docs/riesgos.md) |
 | Gate 2 | Consulta con dos fuentes | [Ejecución y comprobaciones](docs/gate2.md) |
-| 3.1 | Diseño y planificación | [Requisitos y criterios de aceptación](docs/diseno.md) |
+| 3.1 | Diseño y planificación | [Ficha funcional](docs/ficha_diseno_funcional.md) |
 | 3.2 | Pruebas por HTTP | [Diez casos y dos fallos controlados](docs/control_api.md) |
 | 3.3 | Interfaz y contenedores | [Instalación y estado de Docker](docs/despliegue.md) |
 | 3.4 | Integración local | [Registro](docs/registro_ejecucion.md), [ajustes](docs/bitacora_ajustes.md) y [respaldo](docs/respaldos.md) |
@@ -34,6 +34,26 @@ Esta demostración usa el manual local sin credenciales. Para instalar en Python
 | 3.6 | Documentación técnica | [API](docs/api.md) y [decisiones](docs/decisiones.md) |
 
 Para empezar, sigue la [instalación](#instalación). Para repetir todas las pruebas locales ejecuta `python -m pytest -q` desde la carpeta principal. Solo necesitas una clave para las consultas reales.
+
+## Defensa y revisión del Gate 3
+
+[Presentación](docs/presentacion.pptx) · [Guion](docs/defensa.md) · [Demostración de respaldo](docs/demo_respaldo.md) · [Matriz de pruebas](docs/matriz_pruebas.md) · [Matriz de riesgos](docs/matriz_riesgos.md)
+
+Las [decisiones](docs/decisiones.md) cubren el estado del pedido (D-01), las fuentes (D-02), el modo local (D-03), los dos servicios (D-04) y las cancelaciones (D-05).
+
+Las [limitaciones](docs/limitaciones.md) incluyen la identidad del cliente (L-01), las cifras intercambiadas (L-02), la derivación a soporte (L-03) y los precios fuera del manual (L-04).
+
+Después de instalar las dependencias y abrir Docker Desktop, ejecuta desde la raíz del repositorio los siguientes comandos.
+
+```powershell
+python verificar_matriz.py
+python verificar_riesgos.py
+python verificar_decisiones.py
+python verificar_readme.py
+python verificar_gate3.py --con-docker --escribir
+```
+
+La prueba de transferencia, la revisión de alcance y la revisión cruzada de la instalación siguen pendientes. La defensa en vivo corresponde al participante.
 
 ## Unidad 2.1 · Qué pasa si Gemini no responde
 

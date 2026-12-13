@@ -22,8 +22,12 @@ La interfaz recibe la pregunta y la envía al servicio en Python. FastAPI revisa
 
 Probé por separado una pregunta sobre dos plazos. Al darle un documento, Gemini pudo informar el plazo de cambio. Al recuperar dos, también indicó el despacho. Para comprobarlo puedo mostrar los dos textos del manual y el registro de la consulta.
 
-Las 61 pruebas automáticas cubren las funciones del proyecto. Los doce escenarios por la interfaz permiten revisar el recorrido completo con datos simulados. También pruebo un pedido inexistente, que devuelve 404.
+Las pruebas automáticas cubren las funciones del proyecto. Los doce escenarios por la interfaz permiten revisar el recorrido completo con datos simulados. También pruebo un pedido inexistente, que devuelve 404.
 
 ## Límites
 
 El modo local funciona con reglas y datos ficticios. Para usar el sistema con clientes reales, primero habría que validar quién consulta y a quién pertenece cada pedido. También falta conectar la revisión con un equipo que pueda resolverla. Una cita por sí sola tampoco garantiza que el texto sea correcto.
+
+## Diapositivas
+
+[Presentación ejecutiva](presentacion.pptx). La primera lámina presenta el problema. La segunda distingue el pedido del plazo. La tercera explica la arquitectura. En la cuarta se hace la demostración. La quinta compara los tokens de entrada. La última resume las condiciones pendientes antes de usar pedidos reales.
