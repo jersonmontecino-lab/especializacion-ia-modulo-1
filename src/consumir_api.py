@@ -149,6 +149,14 @@ def extraer_texto(datos):
     return texto
 
 
+def calcular_costo(datos, precio_entrada, precio_salida):
+    """Estima el costo en USD con precios por token de texto sin caché."""
+    uso = datos["usageMetadata"]
+    tokens_entrada = uso["promptTokenCount"]
+    tokens_salida = uso["candidatesTokenCount"] + uso.get("thoughtsTokenCount", 0)
+    return tokens_entrada * precio_entrada + tokens_salida * precio_salida
+
+
 def consultar_modelo(pregunta):
     url, encabezados, cuerpo = armar_peticion(pregunta)
     datos = enviar_peticion(url, encabezados, cuerpo)
