@@ -22,9 +22,9 @@ Esta demostración usa el manual local sin credenciales. Para instalar en Python
 | 2.2 | [20 respuestas con sus métricas](resultados_metricas.json) y la primera muestra de cinco | [Resultados y límites](docs/evaluacion.md) |
 | 2.3 | Despachos, cambios y consultas ambiguas | [Rutas y ejemplos](docs/rutas.md) |
 | 2.4 | Memoria y límites de las herramientas | [Ejemplo de una sesión](docs/autonomia.md) |
-| 2.5 | Búsqueda en el manual y citas | [Resultados de la comparación](docs/recuperacion.md) |
-| 2.6 | Elección de estrategia | [Comparación y ejemplos](docs/personalizacion.md) |
-| 2.7 | Control de riesgos y revisión humana | [Matriz y pruebas](docs/riesgos.md) |
+| 2.5 | [Registro de tiempo y consumo](registros_latencia_costo.jsonl) | [Resultados de la comparación](docs/recuperacion.md) |
+| 2.6 | Elección de estrategia | [Decisión del bloque 30](decision_personalizacion.md) |
+| 2.7 | [Supervisión de versiones](grafo_supervision.py) | [Matriz y pruebas](docs/riesgos.md) |
 | Gate 2 | Consulta con dos fuentes | [Ejecución y comprobaciones](docs/gate2.md) |
 | 3.1 | Diseño y planificación | [Requisitos y criterios de aceptación](docs/diseno.md) |
 | 3.2 | Pruebas por HTTP | [Ocho respuestas verificadas](docs/demo_respaldo.md) |

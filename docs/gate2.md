@@ -34,3 +34,10 @@ python -m pytest -q
 La primera indexación y la consulta usan la API. El formato de la respuesta puede variar. En el entorno de prueba pasaron 46 casos. Chroma emitió una advertencia por una función que Python retirará en una versión futura.
 
 La revisión humana se demuestra por separado. El programa no autoriza reembolsos ni cambia registros. Las pruebas locales no acreditan una evaluación del instructor.
+
+## Evidencias por bloque
+
+- [Mediciones con tres y seis fragmentos](recuperacion.md) y [registro por consulta](../registros_latencia_costo.jsonl).
+- [Decisión según los cinco criterios del curso](../decision_personalizacion.md).
+- [Límites del agente](../limites_autonomia_agente.md) y [riesgos](riesgos.md).
+- [Versiones](../registro_prompts.py), [pausa para aprobación](../grafo_supervision.py) y [matriz](../matriz_riesgos.py).
