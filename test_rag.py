@@ -34,6 +34,6 @@ def test_no_repite_vectores(tmp_path):
 
 def test_rechaza_fuente_inexistente():
     datos = {"candidates": [{"content": {"parts": [{"text": "4 días [otro.txt]" }]}}]}
-    with patch("servicio_rag.recuperar", return_value=[{"fuente": "envio.txt"}]), \
+    with patch("servicio_rag.recuperar", return_value=[{"fuente": "envio.txt", "texto": "3 días"}]), \
          patch("servicio_rag.enviar_peticion", return_value=datos):
         assert consultar(Mock(), "plazo")["respuesta"] == "Sin información verificable."

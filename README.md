@@ -15,6 +15,7 @@ El proyecto empezó con una consulta a Gemini por terminal. En el segundo módul
 | 2.4 | Memoria y límites de las herramientas | [Ejemplo de una sesión](docs/autonomia.md) |
 | 2.5 | Búsqueda en el manual y citas | [Resultados de la comparación](docs/recuperacion.md) |
 | 2.6 | Elección de estrategia | [Comparación y ejemplos](docs/personalizacion.md) |
+| 2.7 | Control de riesgos y revisión humana | [Matriz y pruebas](docs/riesgos.md) |
 
 Para empezar, sigue la [instalación](#instalación). Para repetir todas las pruebas locales ejecuta `python -m pytest -q` desde la carpeta principal. Solo necesitas una clave para las consultas reales.
 
