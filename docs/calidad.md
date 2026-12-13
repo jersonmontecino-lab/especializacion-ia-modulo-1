@@ -27,3 +27,20 @@ En la [respuesta generada](gate2.md) separé los dos datos que podían afectar l
 Son estimaciones cualitativas para este ejercicio. La [matriz de riesgos](riesgos.md) explica quién debe revisar cada caso.
 
 Para repetir la prueba sin contenedores, deja libres ambos puertos y ejecuta `python registrar_ejecucion.py --local`. Para comprobar los controles de forma aislada usa `python -m pytest tests/parciales test_gate2.py test_rag.py -q`.
+
+## Verificación de la unidad 3.5
+
+[Matriz de pruebas](matriz_pruebas.md) · [Matriz de riesgos](matriz_riesgos.md) · [Respuestas sin respaldo](registro_alucinaciones.md)
+
+Ejecuta `python verificar_matriz.py` y `python verificar_riesgos.py` en modo local. La primera verificación cumplió seis de seis controles. La segunda entregó estas seis líneas.
+
+```text
+PASA RIE-1 estructura
+PASA RIE-2 residual coherente
+PASA RIE-3 evidencia
+PASA RIE-4 limitaciones
+PASA RIE-5 supervisión
+PASA RIE-6 registro vigente
+```
+
+El riesgo de acceso a pedidos ajenos se acepta únicamente con datos ficticios. La prueba reproduce esa limitación y no autoriza usar datos reales.

@@ -1,4 +1,4 @@
-import re
+from servicio.cadena import fundamentada
 from uuid import uuid4
 from seguridad import validar, registrar, REGLAS
 import json
@@ -41,8 +41,7 @@ def procesar(coleccion, pregunta, k, ruta, trace_id):
     datos = con_reintento(lambda: enviar_peticion(cuerpo))
     texto = extraer_texto(datos)
     fuentes = [d["fuente"] for d in documentos]
-    citas = set(re.findall(r"\[([^\]]+)\]", texto))
-    if not citas or not citas.issubset(fuentes) or re.search(r"AIza|@|API_KEY", texto, re.I):
+    if not fundamentada(texto, documentos):
         texto = "Sin información verificable."
     uso = datos.get("usageMetadata") or {}
     costo = None
