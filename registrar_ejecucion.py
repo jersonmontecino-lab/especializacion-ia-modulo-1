@@ -30,8 +30,14 @@ Repetir la consulta doble con el proveedor activo y comprobar ambas citas antes 
         texto = archivo.read_text(encoding="utf8")
         if separador in texto:
             notas = texto[texto.index(separador):]
+    import subprocess
+    revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True)
+    version = revision.stdout.strip() or "Fuera de Git"
+    cambios = subprocess.run(["git", "status", "--porcelain", "--", ".", ":(exclude)docs"], capture_output=True, text=True)
+    estado_git = "limpio" if revision.returncode == cambios.returncode == 0 and not cambios.stdout.strip() else "sin verificar"
     lineas = ["# Registro de ejecución por la interfaz", "", datetime.now().astimezone().isoformat(),
               "", "Modo local en Docker. Interfaz en 8080 y API en 8000.", "",
+              "| Dato | Valor |", "|---|---|", f"| Commit del código | {version} ({estado_git}) |", "",
               "| Caso | Entrada | HTTP | Respuesta | Control |", "|---|---|---:|---|---|"]
     for i, fila in enumerate(filas, 1):
         estado = "PASA" if fila["cumple"] else "FALLA"

@@ -29,6 +29,13 @@ def verificar(docker):
         "Guion": [python, "medir_guion.py"],
         "Respaldo": [python, "ensayo_demo.py", "--comprobar"],
         "Configuración": ["docker", "compose", "config", "--quiet"],
+        "Matriz": [python, "verificar_matriz.py"],
+        "Riesgos": [python, "verificar_riesgos.py"],
+        "Enlaces": [python, "verificar_readme.py"],
+        "Credenciales": [python, "buscar_secretos.py"],
+        "Ficha": [python, "verificar_ficha_completa.py"],
+        "Transferencia": [python, "verificar_decisiones.py"],
+        "Composición": [python, "verificar_stack.py"],
         "Registro": [python, "verificar_registro.py"],
     }
     resultados = {n: comprobar(n, cmd) for n, cmd in comandos.items()}
@@ -37,6 +44,7 @@ def verificar(docker):
         resultados["Inicio"] = inicio
         if inicio[0]:
             resultados["Servicios"] = comprobar("Servicios", ["docker", "compose", "ps", "--services", "--status", "running"])
+            resultados["Instalación cruzada"] = comprobar("Instalación cruzada", [python, "verificar_entrega.py"])
             resultados["Interfaz"] = comprobar("Interfaz", [python, "registrar_ejecucion.py"])
             resultados["Registro final"] = comprobar("Registro final", [python, "verificar_registro.py"])
     return resultados
@@ -49,12 +57,26 @@ if __name__ == "__main__":
     opciones = parser.parse_args()
     resultados = verificar(opciones.con_docker)
     valido = all(valor[0] for valor in resultados.values())
-    estado = "Pruebas técnicas superadas" if valido and opciones.con_docker else "Provisional" if valido else "Hay fallos pendientes"
+    estado = "Pruebas técnicas superadas" if valido and opciones.con_docker else "Provisional" if valido else "Pendiente de revisión"
     informe = ["# Gate 3 · Asistente de soporte", "", estado, "", datetime.now(timezone.utc).isoformat(), "",
                "## Verificación", ""]
     for nombre, (ok, detalle) in resultados.items():
-        informe.append(f"- {nombre} {'correcto' if ok else 'falló'}. {detalle}")
-    informe += ["", "## Pauta de evaluación", ""]
+        informe.append(f"- {nombre} {'correcto' if ok else 'pendiente o con error'}. {detalle}")
+    informe += ["", "## Condiciones indispensables", ""]
+    for nombre, controles in [
+        ("NC-1. Ejecución en Docker", ["Inicio", "Servicios", "Interfaz", "Registro final"]),
+        ("NC-2. API validada", ["Pruebas", "Ejemplos de API"]),
+        ("NC-4. Patrones de credenciales", ["Credenciales"]),
+    ]:
+        cumple = all(resultados.get(c, (False,))[0] for c in controles)
+        informe.append(f"- {nombre}. " + ("Comprobado." if cumple else "Por verificar."))
+    informe += ["- NC-3. Demostración en vivo pendiente ante el evaluador.",
+                "El corpus es ficticio. La búsqueda automática de credenciales solo cubre los patrones definidos.",
+                "", "## Entregables", "",
+                "[Código](../servicio/main.py) · [Composición](../compose.yaml) · [Guía](../README.md) · [Pruebas](matriz_pruebas.md) · [Riesgos](matriz_riesgos.md) · [Presentación](presentacion.pptx)",
+                "", "## Pendientes de revisión", "",
+                "El alcance necesita dos hallazgos y sus decisiones. La instalación necesita una revisión independiente o diferida. La transferencia requiere observar a otra persona siguiendo la guía. La demostración automática no sustituye la defensa cronometrada.",
+                "", "## Pauta de evaluación", ""]
     for nombre, peso in CRITERIOS.items():
         informe.append(f"- {nombre} ({peso} puntos)")
     informe += ["", f"Umbral de la pauta {UMBRAL} de {sum(CRITERIOS.values())} puntos.",
