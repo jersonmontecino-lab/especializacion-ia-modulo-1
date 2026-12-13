@@ -2,6 +2,12 @@
 
 El asistente responde consultas sobre despachos, cambios y acceso. Usa dos pedidos ficticios y un manual de ejemplo. Las cancelaciones quedan sujetas a revisión humana.
 
+## Gate 3
+
+[Informe y salida del verificador con Docker](docs/gate3.md) · [Presentación ejecutiva](docs/presentacion.pptx) · [Guion de defensa](docs/defensa.md)
+
+La ejecución local cumplió los doce escenarios de la interfaz. El informe detalla las tres revisiones pendientes y la demostración en vivo.
+
 ## Cómo probar la aplicación
 
 1. Con Docker Desktop en ejecución, abre una terminal en la raíz del proyecto y ejecuta `docker compose up -d --build --wait`.
