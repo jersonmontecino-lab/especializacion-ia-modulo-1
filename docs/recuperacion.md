@@ -45,3 +45,18 @@ python -m pytest test_rag.py -q
 La indexación inicial y las consultas usan la API. Las pruebas usan respuestas simuladas. Los tiempos y el texto pueden cambiar.
 
 [Índice](../indice.py) · [Consulta](../servicio_rag.py) · [Medición](../medir_rag.py) · [Resultados originales](../mediciones.json)
+
+## Medición del bloque 28
+
+Para repetirla ejecuta `python registro_rag.py`. El [programa](../registro_rag.py) divide las reglas de los tres archivos en seis fragmentos y los guarda en un índice separado. Cada ejecución agrega cuatro filas al [registro original](../registros_latencia_costo.jsonl). Las llamadas a Gemini consumen cuota.
+
+| Consulta | Fragmentos | Tokens de entrada | Tiempo total en segundos |
+|---|---:|---:|---:|
+| Envío | 3 | 85 | 11,66 |
+| Cambio | 3 | 90 | 12,42 |
+| Acceso | 3 | 89 | 16,10 |
+| Envío | 6 | 132 | 11,59 |
+
+En la pregunta de envío se usaron 47 tokens de entrada adicionales y se obtuvo la misma respuesta. El costo estimado de generación pasó de USD 0,00023275 a USD 0,00025950 con las tarifas del ejercicio. Se excluyen la indexación y la creación del vector. La búsqueda local tardó menos de diez milisegundos en las dos consultas de envío. El mayor tiempo se repartió entre crear el vector y generar la respuesta.
+
+La primera consulta de acceso agotó el tiempo de espera. Se repitió y se guardó la ejecución que terminó. El registro contiene las cuatro respuestas completas, sin sumar el intento anterior.
