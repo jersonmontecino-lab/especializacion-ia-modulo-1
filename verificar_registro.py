@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 ARCHIVOS = ["compose.yaml", "Dockerfile", ".dockerignore", "requirements.txt", "interfaz.py",
-            "registrar_ejecucion.py", "servicio_rag.py", "cliente.py", "indice.py", "seguridad.py",
+            "registrar_ejecucion.py", "escenarios.py", "servicio_rag.py", "cliente.py", "indice.py", "seguridad.py",
             "src/consumir_api.py", "prompts/soporte_v2.txt", "docs/ejecucion_externa.json"]
 
 

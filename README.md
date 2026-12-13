@@ -29,7 +29,7 @@ Esta demostración usa el manual local sin credenciales. Para instalar en Python
 | 3.1 | Diseño y planificación | [Requisitos y criterios de aceptación](docs/diseno.md) |
 | 3.2 | Pruebas por HTTP | [Diez casos y dos fallos controlados](docs/control_api.md) |
 | 3.3 | Interfaz y contenedores | [Instalación y estado de Docker](docs/despliegue.md) |
-| 3.4 | Integración local | [Resultados de doce consultas por la interfaz](docs/ejecucion_local.json) |
+| 3.4 | Integración local | [Registro](docs/registro_ejecucion.md), [ajustes](docs/bitacora_ajustes.md) y [respaldo](docs/respaldos.md) |
 | 3.5 | Validación y riesgos | [Matriz de pruebas](docs/calidad.md) |
 | 3.6 | Documentación técnica | [API](docs/api.md) y [decisiones](docs/decisiones.md) |
 
