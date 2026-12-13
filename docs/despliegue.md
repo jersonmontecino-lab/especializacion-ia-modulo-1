@@ -23,4 +23,4 @@ python registrar_ejecucion.py
 docker compose down
 ```
 
-La validación del archivo de configuración terminó con código 0. El motor de Docker Desktop no estaba disponible al intentar levantar los servicios. Queda pendiente comprobar el arranque de los contenedores, su estado y las consultas a través de esa red. Los resultados locales se guardan por separado.
+Docker Compose validó la configuración y levantó ambos servicios. La API y la interfaz alcanzaron el estado saludable. En dos ejecuciones consecutivas pasaron [los doce casos por HTTP](ejecucion_externa.json). Los resultados coinciden con la [ejecución local](ejecucion_local.json). El modo usado fue local, con el manual ficticio.

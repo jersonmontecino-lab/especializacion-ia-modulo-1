@@ -1,6 +1,15 @@
-# Consultas a Gemini desde Python
+# Asistente de soporte para pedidos
 
-El proyecto empezó con una consulta a Gemini por terminal. En el segundo módulo uso el mismo cliente para revisar respuestas de soporte y distinguir entre preguntas de despacho y solicitudes de cambio.
+El asistente responde consultas sobre despachos, cambios y acceso. Usa dos pedidos ficticios y un manual de ejemplo. Las cancelaciones quedan sujetas a revisión humana.
+
+## Cómo probar la aplicación
+
+1. Con Docker Desktop en ejecución, abre una terminal en la raíz del proyecto y ejecuta `docker compose up -d --build --wait`.
+2. Abre [la interfaz](http://127.0.0.1:8080) y pregunta «¿Cuánto demora el envío?». Debes ver un plazo de tres días hábiles y el nombre del archivo de respaldo.
+3. Consulta `PED-1001` y prueba `cancelar PED-1001`. El pedido debe seguir en tránsito.
+4. Para cerrar la aplicación ejecuta `docker compose down`.
+
+Esta demostración usa el manual local sin credenciales. Para instalar en Python o usar Gemini consulta la [guía de arranque](docs/despliegue.md). Revisa los [resultados con Docker](docs/ejecucion_externa.json) y la [consulta real con Gemini](docs/gate2.md) por separado.
 
 ## Guía de revisión
 
@@ -22,6 +31,7 @@ El proyecto empezó con una consulta a Gemini por terminal. En el segundo módul
 | 3.3 | Interfaz y contenedores | [Instalación y estado de Docker](docs/despliegue.md) |
 | 3.4 | Integración local | [Resultados de doce consultas por la interfaz](docs/ejecucion_local.json) |
 | 3.5 | Validación y riesgos | [Matriz de pruebas](docs/calidad.md) |
+| 3.6 | Documentación técnica | [API](docs/api.md) y [decisiones](docs/decisiones.md) |
 
 Para empezar, sigue la [instalación](#instalación). Para repetir todas las pruebas locales ejecuta `python -m pytest -q` desde la carpeta principal. Solo necesitas una clave para las consultas reales.
 
@@ -62,7 +72,7 @@ La aplicación recibe una pregunta en la terminal y muestra la respuesta de Gemi
 
 - Python instalado. Versión utilizada: 3.14.7.
 - Git instalado.
-- Una clave de API de Gemini.
+- Una clave de Gemini solo para las consultas generativas.
 - Acceso a internet para realizar las consultas.
 
 Los comandos siguientes están preparados para Windows PowerShell.
@@ -113,7 +123,7 @@ python -c "import requests; from google import genai; from dotenv import load_do
 Este comando comprueba que las dependencias pueden importarse.
 No realiza una consulta a Gemini.
 
-### 6. Configurar la clave de API
+### 6. Configurar la clave de API para Gemini
 
 Copia la plantilla de configuración:
 
