@@ -26,3 +26,4 @@ urllib3==2.8.0
 websockets==17.3
 pytest==9.2.0
 langchain-core==1.9.4
+chromadb==1.5.9
