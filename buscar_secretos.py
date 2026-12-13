@@ -7,7 +7,7 @@ if __name__ == "__main__":
     pendientes = []
     for nombre in filter(None, archivos):
         ruta = Path(nombre)
-        if ruta.name == ".env" or re.search(rb"AIza[\w-]{35}|ghp_[a-zA-Z0-9]{36}|-----BEGIN PRIVATE KEY-----", ruta.read_bytes()):
+        if ruta.name == ".env" or re.search(rb"AIza[\w-]{35}|ghp_[a-zA-Z0-9]{36}|-{5}BEGIN PRIVATE KEY-{5}", ruta.read_bytes()):
             pendientes.append(nombre)
     if pendientes:
         raise SystemExit("Revisar archivos " + str(pendientes))

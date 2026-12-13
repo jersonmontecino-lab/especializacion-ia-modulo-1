@@ -37,6 +37,8 @@ Para empezar, sigue la [instalación](#instalación). Para repetir todas las pru
 
 ## Defensa y revisión del Gate 3
 
+[Resultados de los fallos controlados](docs/fallos_controlados.md)
+
 [Presentación](docs/presentacion.pptx) · [Guion](docs/defensa.md) · [Demostración de respaldo](docs/demo_respaldo.md) · [Matriz de pruebas](docs/matriz_pruebas.md) · [Matriz de riesgos](docs/matriz_riesgos.md)
 
 Las [decisiones](docs/decisiones.md) cubren el estado del pedido (D-01), las fuentes (D-02), el modo local (D-03), los dos servicios (D-04) y las cancelaciones (D-05).

@@ -13,7 +13,12 @@ def comprobar(nombre, comando):
     except (OSError, subprocess.TimeoutExpired):
         return False, "No se pudo ejecutar."
     lineas = (r.stdout + r.stderr).strip().splitlines()
-    resumen = lineas[-1] if lineas else "Sin salida"
+    resumen = lineas[-1] if lineas else "Sin mensajes de error"
+    resumen = resumen.replace(" passed", " pruebas superadas").replace(", 1 warning in ", ", una advertencia en ").replace(" in ", " en ")
+    if nombre == "Inicio" and r.returncode == 0:
+        resumen = "Los servicios arrancaron y pasaron los controles de salud."
+    if nombre == "Riesgos" and r.returncode == 0:
+        resumen = "Pasaron las seis comprobaciones."
     if nombre == "Servicios":
         activos = set(r.stdout.split())
         return r.returncode == 0 and {"api", "interfaz"} <= activos, ", ".join(sorted(activos))
@@ -61,7 +66,7 @@ if __name__ == "__main__":
     informe = ["# Gate 3 · Asistente de soporte", "", estado, "", datetime.now(timezone.utc).isoformat(), "",
                "## Verificación", ""]
     for nombre, (ok, detalle) in resultados.items():
-        informe.append(f"- {nombre} {'correcto' if ok else 'pendiente o con error'}. {detalle}")
+        informe.append(f"- {"PASA" if ok else "REVISAR"} · {nombre}. {detalle}")
     informe += ["", "## Condiciones indispensables", ""]
     for nombre, controles in [
         ("NC-1. Ejecución en Docker", ["Inicio", "Servicios", "Interfaz", "Registro final"]),
