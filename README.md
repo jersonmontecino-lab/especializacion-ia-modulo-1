@@ -1,10 +1,19 @@
-# Especialización en Desarrollo con IA Generativa — Módulo 1
+# Consultas a Gemini desde Python
 
-Repositorio de trabajo del Módulo 1 del programa de especialización en
-Desarrollo con IA Generativa.
+## Unidad 2.1 · Qué pasa si Gemini no responde
 
-Incluye la configuración del entorno de Python y un módulo para consultar
-la API de Google Gemini, procesar su respuesta y manejar errores.
+En la primera versión, una consulta podía quedarse esperando varios minutos. En [cliente.py](cliente.py) limité la espera de lectura a 10 segundos por intento. Si falla la conexión, hay demasiadas consultas o el servidor falla, el programa espera y vuelve a intentar hasta completar tres intentos. Si la clave no tiene permiso, avisa de inmediato.
+
+Para revisar el ejercicio desde la carpeta del proyecto, activa el entorno virtual y ejecuta lo siguiente.
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pytest test_cliente.py -v
+```
+
+Las [17 pruebas](test_cliente.py) simulan las respuestas del servicio. Permiten comprobar cómo se manejan las preguntas vacías, los reintentos y el cálculo del costo sin gastar saldo.
+
+Para hacer una consulta real, configura la clave en `.env` como se explica más abajo y ejecuta `python cliente.py`. Al terminar verás la respuesta y el costo estimado en dólares. Si el proveedor solo informa el total de tokens, el cálculo usa la tarifa de entrada y puede subestimar el costo.
 
 ## Gate 1 · Cómo revisar el trabajo
 
