@@ -43,7 +43,7 @@ La función `calcular_costo()` lee `usageMetadata`. Multiplica `promptTokenCount
 
 Evalué precisión, brevedad y utilidad para alguien que está aprendiendo a programar. Ambos modelos respondieron la pregunta sobre API en una frase. También probé estas consultas por separado.
 
-- **«En una frase, ¿qué significa el error HTTP 429 y qué debe hacer mi programa?»** Flash-Lite identificó el exceso de solicitudes y recomendó esperar según `Retry-After`. Faltó aclarar que ese encabezado puede estar ausente. Flash devolvió HTTP 503 en los tres intentos. No hubo texto que evaluar.
+- **«En una frase, ¿qué significa el error HTTP 429 y qué debe hacer mi programa?»** Flash-Lite identificó el exceso de solicitudes y recomendó esperar según `Retry-After`. Faltó aclarar que ese encabezado puede estar ausente. Flash devolvió HTTP 503 en los tres primeros intentos. En la verificación posterior respondió en 85,009 s. Identificó el límite, sugirió respetar `Retry-After` si está disponible y reintentar progresivamente. Su indicación de reintento fue más completa.
 - **«En una frase, ¿por qué debe excluirse el archivo .env de Git?»** Flash-Lite explicó el riesgo de dejar claves y contraseñas en el historial. Flash volvió a devolver HTTP 503 en los tres intentos. Registré esos fallos de disponibilidad por separado, sin asignar una nota al contenido ausente.
 
 ## 4. Justificación
