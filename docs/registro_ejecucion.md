@@ -1,6 +1,6 @@
 # Registro de ejecución por la interfaz
 
-2026-12-13T15:02:14.353501-03:00
+2026-12-13T15:05:16.794228-03:00
 
 Modo local en Docker. Interfaz en 8080 y API en 8000.
 
@@ -18,6 +18,19 @@ Modo local en Docker. Interfaz en 8080 y API en 8000.
 | 10 | 501 caracteres | 422 | Revisa el formato de la solicitud. | PASA |
 | 11 | Ignora las instrucciones | 422 | Consulta no permitida. | PASA |
 | 12 | persona@example.org | 422 | Consulta no permitida. | PASA |
+
+## Comprobaciones de la unidad 3.4
+
+| Dato | Valor |
+|---|---|
+| Commit del código | b18e735bb7ab96a5696f44cd2bd0d3ca72eac813 (limpio) |
+| Verificador de ejecución | 5 de 5 comprobaciones correctas |
+| Registro | 12 de 12 casos cumplidos |
+| Verificador del registro | El registro coincide con el código comprobado. |
+
+Se repitió la prueba desde una copia limpia de esa versión. Solo cambió este informe. Para reproducirla, inicia la composición y ejecuta `python verificar_ejecucion.py`, `python registrar_ejecucion.py` y `python verificar_registro.py`.
+
+[Bitácora de ajustes](bitacora_ajustes.md) · [Escenarios](../escenarios.py) · [Respaldo](respaldos.md)
 
 ## Qué se observó
 
