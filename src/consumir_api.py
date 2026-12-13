@@ -1,3 +1,5 @@
+import json
+import re
 import os
 from pathlib import Path
 
@@ -10,15 +12,16 @@ load_dotenv(RAIZ_PROYECTO / ".env")
 
 
 def obtener_clave():
-    clave = os.getenv("API_KEY", "").strip()
+    clave = (os.getenv("GEMINI_API_KEY") or os.getenv("API_KEY", "")).strip()
 
     if not clave or clave == "tu_llave_aqui":
-        raise ValueError("Falta configurar API_KEY en el archivo .env.")
+        raise ValueError("Falta configurar GEMINI_API_KEY en el archivo .env.")
 
     return clave
 
 
-def armar_peticion(pregunta):
+def armar_peticion(pregunta_usuario, system_instruction="Responde en español de forma breve y precisa.", response_schema=None):
+    pregunta = pregunta_usuario
     if not isinstance(pregunta, str):
         raise ValueError("La pregunta debe ser un texto.")
 
@@ -32,12 +35,8 @@ def armar_peticion(pregunta):
         "models/gemini-3.1-flash-lite:generateContent"
     )
 
-    encabezados = {
-        "x-goog-api-key": obtener_clave(),
-        "Content-Type": "application/json",
-    }
-
     cuerpo = {
+        "systemInstruction": {"parts": [{"text": system_instruction}]},
         "contents": [
             {
                 "parts": [
@@ -52,10 +51,19 @@ def armar_peticion(pregunta):
         },
     }
 
-    return url, encabezados, cuerpo
+    if response_schema is not None:
+        cuerpo["generationConfig"].update({
+            "responseMimeType": "application/json",
+            "responseSchema": response_schema,
+        })
+    return url, cuerpo
 
 
-def enviar_peticion(url, encabezados, cuerpo):
+def enviar_peticion(url, cuerpo):
+    encabezados = {
+        "x-goog-api-key": obtener_clave(),
+        "Content-Type": "application/json",
+    }
     try:
         respuesta = requests.post(
             url,
@@ -149,6 +157,18 @@ def extraer_texto(datos):
     return texto
 
 
+def parsear_respuesta_json(texto):
+    limpio = re.sub(r"^```(?:json)?\s*", "", texto.strip(), flags=re.I)
+    limpio = re.sub(r"\s*```$", "", limpio)
+    try:
+        datos = json.loads(limpio)
+    except json.JSONDecodeError as error:
+        raise ValueError("La respuesta del modelo no es JSON válido.") from error
+    if not isinstance(datos, dict):
+        raise ValueError("Se esperaba un objeto JSON.")
+    return datos
+
+
 def calcular_costo(datos, precio_entrada, precio_salida):
     """Estima el costo en USD con precios por token de texto sin caché."""
     uso = datos["usageMetadata"]
@@ -158,8 +178,8 @@ def calcular_costo(datos, precio_entrada, precio_salida):
 
 
 def consultar_modelo(pregunta):
-    url, encabezados, cuerpo = armar_peticion(pregunta)
-    datos = enviar_peticion(url, encabezados, cuerpo)
+    url, cuerpo = armar_peticion(pregunta)
+    datos = enviar_peticion(url, cuerpo)
 
     return extraer_texto(datos)
 
