@@ -6,7 +6,7 @@ Desarrollo con IA Generativa.
 Incluye la configuración del entorno de Python y un módulo para consultar
 la API de Google Gemini, procesar su respuesta y manejar errores.
 
-## Gate 1 · Qué se puede comprobar
+## Gate 1 · Cómo revisar el trabajo
 
 La aplicación recibe una pregunta en la terminal y muestra la respuesta de Gemini. También permite probar tres tareas de soporte con datos de ejemplo.
 
@@ -15,6 +15,14 @@ La aplicación recibe una pregunta en la terminal y muestra la respuesta de Gemi
 - [Por qué se eligió el modelo](docs/decision-arquitectura.md)
 - [Resultados de las nueve consultas](prompts/registro_resultados.json)
 - [Prueba desde una instalación limpia](docs/ensayo_instalacion.md)
+
+### Recorrido por las entregas
+
+| Unidad | Qué hice | Dónde revisarlo |
+|---|---|---|
+| 1.4 | Comparé dos modelos con las mismas preguntas y medí el tiempo de respuesta. | [Decisión y diagrama en su versión original](https://github.com/jersonmontecino-lab/especializacion-ia-modulo-1/blob/c3f6dbf66122e63b7ad937420f034b80f7b021c3/docs/decision-arquitectura.md) |
+| 1.5 | Probé tres tareas de soporte y revisé los datos que devolvió cada una. | [Banco y resultados de ambas pruebas](prompts/README.md) |
+| 1.6 | Instalé el proyecto en un entorno nuevo y ejecuté una consulta. | [Prueba de instalación y respuesta real](docs/ensayo_instalacion.md) |
 
 ## Requisitos
 
@@ -177,6 +185,7 @@ Durante el desarrollo se comprobó:
 
 - `src/`: código fuente del proyecto.
 - `docs/`: documentación y evidencias.
+- `prompts/`: instrucciones, prueba de consistencia y resultados de cada ensayo.
 - `tests/`: carpeta reservada para pruebas del proyecto.
 - `requirements.txt`: dependencias y versiones del entorno.
 - `.env.example`: plantilla de configuración sin credenciales reales.
@@ -201,7 +210,7 @@ no forman parte del repositorio.
 
 ### Unidad 1.4
 
-- [Diagrama de la consulta y manejo de errores](docs/diagrama_arquitectura.png)
+- [Diagrama original del bloque 8](docs/diagrama_arquitectura.png)
 - [Elección de modelo, tiempos medidos y costos](docs/decision-arquitectura.md)
 
 ### Unidad 1.5 · Banco de instrucciones

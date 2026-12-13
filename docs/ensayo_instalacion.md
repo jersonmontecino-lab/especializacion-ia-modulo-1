@@ -9,10 +9,12 @@ Cloné el repositorio en una carpeta nueva y creé un entorno virtual independie
 3. Probé el programa con `python src/consumir_api.py`. La clave se cargó de forma local. En el entorno de prueba usé los certificados de confianza de Windows para validar la conexión HTTPS.
 4. Revisé que los enlaces relativos del archivo de inicio y de la documentación apuntaran a archivos existentes.
 
-**Pregunta de prueba**  
+**Pregunta de prueba**
+
 Explica en una frase para qué sirve un entorno virtual de Python.
 
-**Respuesta obtenida**  
+**Respuesta obtenida**
+
 Un entorno virtual de Python sirve para aislar las dependencias y librerías de un proyecto, evitando conflictos de versiones con otros proyectos en el mismo sistema.
 
 El programa terminó con código 0. La respuesta puede cambiar entre consultas.
