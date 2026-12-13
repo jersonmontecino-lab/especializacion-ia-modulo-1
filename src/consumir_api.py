@@ -29,7 +29,7 @@ def armar_peticion(pregunta):
 
     url = (
         "https://generativelanguage.googleapis.com/v1beta/"
-        "models/gemini-3.8-flash:generateContent"
+        "models/gemini-3.1-flash-lite:generateContent"
     )
 
     encabezados = {
