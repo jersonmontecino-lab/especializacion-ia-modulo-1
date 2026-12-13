@@ -1,5 +1,20 @@
 # Consultas a Gemini desde Python
 
+El proyecto empezó con una consulta a Gemini por terminal. En el segundo módulo uso el mismo cliente para revisar respuestas de soporte y distinguir entre preguntas de despacho y solicitudes de cambio.
+
+## Guía de revisión
+
+| Unidad | Qué se revisa | Dónde verlo |
+|---|---|---|
+| 1.4 | Comparación de modelos | [Decisión de arquitectura](docs/decision-arquitectura.md) |
+| 1.5 | Instrucciones y salidas en JSON | [Pruebas de consistencia](prompts/README.md) |
+| Gate 1 | Instalación y consulta | [Prueba desde cero](docs/ensayo_instalacion.md) |
+| 2.1 | Reintentos, costo y errores | [Cliente](cliente.py) y [pruebas](test_cliente.py) |
+| 2.2 | Cinco respuestas reales comparadas con sus referencias | [Resultados y límites](docs/evaluacion.md) |
+| 2.3 | Despachos, cambios y consultas ambiguas | [Rutas y ejemplos](docs/rutas.md) |
+
+Para empezar, sigue la [instalación](#instalación). Para repetir todas las pruebas locales ejecuta `python -m pytest -q` desde la carpeta principal. Solo necesitas una clave para las consultas reales.
+
 ## Unidad 2.1 · Qué pasa si Gemini no responde
 
 En la primera versión, una consulta podía quedarse esperando varios minutos. En [cliente.py](cliente.py) limité la espera de lectura a 10 segundos por intento. Si falla la conexión, hay demasiadas consultas o el servidor falla, el programa espera y vuelve a intentar hasta completar tres intentos. Si la clave no tiene permiso, avisa de inmediato.
