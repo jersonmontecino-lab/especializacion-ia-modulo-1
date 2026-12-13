@@ -21,6 +21,7 @@ El proyecto empezó con una consulta a Gemini por terminal. En el segundo módul
 | 3.2 | Pruebas por HTTP | [Ocho respuestas verificadas](docs/demo_respaldo.md) |
 | 3.3 | Interfaz y contenedores | [Instalación y estado de Docker](docs/despliegue.md) |
 | 3.4 | Integración local | [Resultados de doce consultas por la interfaz](docs/ejecucion_local.json) |
+| 3.5 | Validación y riesgos | [Matriz de pruebas](docs/calidad.md) |
 
 Para empezar, sigue la [instalación](#instalación). Para repetir todas las pruebas locales ejecuta `python -m pytest -q` desde la carpeta principal. Solo necesitas una clave para las consultas reales.
 
