@@ -19,7 +19,7 @@ Esta demostración usa el manual local sin credenciales. Para instalar en Python
 | 1.5 | Instrucciones y salidas en JSON | [Pruebas de consistencia](prompts/README.md) |
 | Gate 1 | Instalación y consulta | [Prueba desde cero](docs/ensayo_instalacion.md) |
 | 2.1 | Reintentos, costo y errores | [Cliente](cliente.py) y [pruebas](test_cliente.py) |
-| 2.2 | Cinco respuestas reales comparadas con sus referencias | [Resultados y límites](docs/evaluacion.md) |
+| 2.2 | [20 respuestas con sus métricas](resultados_metricas.json) y la primera muestra de cinco | [Resultados y límites](docs/evaluacion.md) |
 | 2.3 | Despachos, cambios y consultas ambiguas | [Rutas y ejemplos](docs/rutas.md) |
 | 2.4 | Memoria y límites de las herramientas | [Ejemplo de una sesión](docs/autonomia.md) |
 | 2.5 | Búsqueda en el manual y citas | [Resultados de la comparación](docs/recuperacion.md) |

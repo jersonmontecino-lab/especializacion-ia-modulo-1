@@ -31,3 +31,17 @@ El ejercicio de [enrutamiento](../enrutamiento.py) amplía la primera cadena. Di
 Ejecuta `python enrutamiento.py` para conversar con el modelo. Para verificar las rutas sin usar la clave ejecuta `python -m pytest test_orquestacion.py -q`.
 
 Las siete pruebas cubren las tres rutas, las mayúsculas y espacios en la categoría, una queja cuando falla el servicio, un error de clasificación y un mensaje vacío. Al fallar la ruta de queja se pide el código del pedido. Si falla la clasificación se registra el tipo de error y se propone volver a intentar.
+
+## Cadena de tres pasos del bloque 18
+
+Con `python cadena_tres_pasos.py` se resume la necesidad, se redacta una respuesta y se revisa si promete una fecha sin fundamento. Se usa el cliente de Gemini del proyecto en las tres consultas.
+
+Pregunta de prueba
+
+> Hice el pedido PED-1001 ayer y viajo pronto. ¿Me aseguran que llega mañana?
+
+Respuesta obtenida
+
+> Hola, gracias por contactarnos sobre el pedido PED-1001. Nuestro plazo de entrega estándar es de 3 días hábiles. Si transcurrido este tiempo no has recibido tu pedido, por favor contáctanos nuevamente para revisar tu caso.
+
+Para comprobar qué recibe cada paso, ejecuta `python -m pytest test_cadena_tres_pasos.py -q`.
