@@ -115,6 +115,7 @@ El archivo principal es `src/consumir_api.py`.
 | `armar_peticion(pregunta)` | Valida la pregunta y prepara la URL, los encabezados y el cuerpo de la petición. |
 | `enviar_peticion(url, encabezados, cuerpo)` | Envía la petición HTTP, comprueba su estado y convierte la respuesta JSON; maneja errores de comunicación y formato. |
 | `extraer_texto(datos)` | Reúne el texto generado y maneja campos faltantes, estructuras inesperadas o respuestas sin texto. |
+| `calcular_costo(datos, precio_entrada, precio_salida)` | Estima el costo en USD a partir de los tokens de uso y precios por token. Se utiliza en las pruebas. |
 | `consultar_modelo(pregunta)` | Coordina la construcción de la petición, su envío y la extracción del resultado. |
 
 Las funciones devuelven sus resultados mediante `return`.
@@ -187,6 +188,11 @@ no forman parte del repositorio.
 - [Credencial inválida, entrada vacía y consulta exitosa](docs/evidencia_validaciones_python.png).
 - [Commit y sincronización final](docs/evidencia_commit_final_u13.png).
 
+### Unidad 1.4
+
+- [Diagrama de la consulta y manejo de errores](docs/diagrama_arquitectura.png)
+- [Elección de modelo, tiempos medidos y costos](docs/decision-arquitectura.md)
+
 ## Protección de credenciales
 
 - La clave se carga desde `.env` mediante `python-dotenv`.
@@ -213,7 +219,7 @@ El segundo comando no debe mostrar ningún archivo.
 
 ### Configuración utilizada
 
-El módulo utiliza el modelo `gemini-3.8-flash` con
+El módulo utiliza el modelo `gemini-3.1-flash-lite` con
 `thinkingLevel` configurado en `low`.
 
 La petición utiliza:
