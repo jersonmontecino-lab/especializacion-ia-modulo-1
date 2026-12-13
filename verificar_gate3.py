@@ -66,7 +66,7 @@ if __name__ == "__main__":
     informe = ["# Gate 3 · Asistente de soporte", "", estado, "", datetime.now(timezone.utc).isoformat(), "",
                "## Verificación", ""]
     for nombre, (ok, detalle) in resultados.items():
-        informe.append(f"- {"PASA" if ok else "REVISAR"} · {nombre}. {detalle}")
+        informe.append(f"- {'PASA' if ok else 'REVISAR'} · {nombre}. {detalle}")
     informe += ["", "## Condiciones indispensables", ""]
     for nombre, controles in [
         ("NC-1. Ejecución en Docker", ["Inicio", "Servicios", "Interfaz", "Registro final"]),

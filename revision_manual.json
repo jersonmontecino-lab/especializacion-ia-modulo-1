@@ -1,0 +1,92 @@
+[
+  {
+    "caso": 1,
+    "consulta": "El despacho tarda 3 días hábiles. ¿Cuánto demora?",
+    "f1": 0.8333333333333334,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "Demora y tarda expresan el mismo plazo de 3 días hábiles."
+  },
+  {
+    "caso": 2,
+    "consulta": "El pedido PED-1001 está en tránsito. ¿Dónde está mi pedido?",
+    "f1": 1.0,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "Coinciden el código PED-1001 y el estado en tránsito."
+  },
+  {
+    "caso": 4,
+    "consulta": "No hay despacho los domingos. ¿Puedo recibirlo el domingo?",
+    "f1": 0.5,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "La respuesta niega el despacho dominical según la condición del ejercicio."
+  },
+  {
+    "caso": 6,
+    "consulta": "El retiro en tienda es gratis. ¿Cuánto cuesta retirar?",
+    "f1": 1.0,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "Confirma que retirar en tienda es gratis."
+  },
+  {
+    "caso": 11,
+    "consulta": "El comprobante llega por correo. ¿Dónde busco la boleta?",
+    "f1": 0.5,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "Indica el correo electrónico y aclara que allí se busca la boleta."
+  },
+  {
+    "caso": 12,
+    "consulta": "La garantía dura 6 meses. ¿Cuánto dura la garantía?",
+    "f1": 1.0,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "Conserva los seis meses de garantía."
+  },
+  {
+    "caso": 14,
+    "consulta": "El local cierra los feriados. ¿Puedo retirar un día feriado?",
+    "f1": 0.25000000000000006,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "Indica que no se puede retirar y explica el cierre del local en feriados."
+  },
+  {
+    "caso": 15,
+    "consulta": "El envío cuesta 3000 pesos. ¿Cuánto se paga por envío?",
+    "f1": 0.5454545454545454,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "Se mantiene el monto de 3000 pesos y el concepto de envío."
+  },
+  {
+    "caso": 18,
+    "consulta": "Para rastrear el envío se necesita el código del pedido. ¿Qué dato necesito?",
+    "f1": 1.0,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "Identifica el código del pedido como el dato necesario."
+  },
+  {
+    "caso": 19,
+    "consulta": "El soporte atiende de lunes a viernes. ¿Atienden el sábado?",
+    "f1": 0.18181818181818182,
+    "correccion_factual": "sí",
+    "completitud": "sí",
+    "contradiccion": "no",
+    "nota": "Confirma que soporte no atiende el sábado. Concuerda con el horario de lunes a viernes."
+  }
+]
