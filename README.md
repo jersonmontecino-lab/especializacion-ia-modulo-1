@@ -75,10 +75,10 @@ Este paso se realiza en una instalación nueva. Si ya tienes un archivo
 Abre `.env` en un editor y reemplaza el valor de ejemplo:
 
 ```dotenv
-API_KEY=tu_llave_aqui
+GEMINI_API_KEY=tu_llave_aqui
 ```
 
-La clave real se guarda únicamente en `.env`. Este archivo está excluido
+Las instalaciones anteriores pueden seguir usando `API_KEY` si no se define `GEMINI_API_KEY`. La clave real se guarda únicamente en `.env`. Este archivo está excluido
 del control de versiones mediante `.gitignore`.
 
 ## Ejecutar una consulta
@@ -112,9 +112,10 @@ El archivo principal es `src/consumir_api.py`.
 | Función | Responsabilidad |
 |---|---|
 | `obtener_clave()` | Obtiene y valida la clave de API desde las variables de entorno. |
-| `armar_peticion(pregunta)` | Valida la pregunta y prepara la URL, los encabezados y el cuerpo de la petición. |
-| `enviar_peticion(url, encabezados, cuerpo)` | Envía la petición HTTP, comprueba su estado y convierte la respuesta JSON; maneja errores de comunicación y formato. |
+| `armar_peticion(pregunta_usuario, system_instruction, response_schema=None)` | Valida la pregunta y prepara la URL y el cuerpo de la petición. |
+| `enviar_peticion(url, cuerpo)` | Agrega el encabezado de autenticación, envía la petición HTTP, comprueba su estado y convierte la respuesta JSON; maneja errores de comunicación y formato. |
 | `extraer_texto(datos)` | Reúne el texto generado y maneja campos faltantes, estructuras inesperadas o respuestas sin texto. |
+| `parsear_respuesta_json(texto)` | Retira las marcas de Markdown y exige un objeto JSON válido. |
 | `calcular_costo(datos, precio_entrada, precio_salida)` | Estima el costo en USD a partir de los tokens de uso y precios por token. Se utiliza en las pruebas. |
 | `consultar_modelo(pregunta)` | Coordina la construcción de la petición, su envío y la extracción del resultado. |
 
@@ -192,6 +193,20 @@ no forman parte del repositorio.
 
 - [Diagrama de la consulta y manejo de errores](docs/diagrama_arquitectura.png)
 - [Elección de modelo, tiempos medidos y costos](docs/decision-arquitectura.md)
+
+### Unidad 1.5 · Banco de prompts
+
+Desde la raíz del repositorio, con el entorno activado y la clave configurada, ejecuta:
+
+```powershell
+python -m prompts.test_consistencia
+```
+
+El [banco](prompts/banco.py) clasifica, resume y extrae datos de solicitudes de soporte. El [script](prompts/test_consistencia.py) realiza nueve llamadas reales y reemplaza el [registro de resultados](prompts/registro_resultados.json). Puede consumir cuota. Comprueba que cada salida sea un objeto JSON con las claves y tipos requeridos. Esta prueba mide estructura, no garantiza exactitud semántica.
+
+En el [primer ensayo](prompts/registro_inicial.json) hubo dos tiempos de espera al resumir. Aclaré que el campo `intentos` es una cantidad entera y repetí las nueve consultas. El segundo ensayo obtuvo 3/3 por tarea. La comparación no permite atribuir la mejora de disponibilidad al cambio del prompt.
+
+El [flujo actualizado](docs/flujo_gate1.png) ubica la autenticación en `enviar_peticion`. El diagrama de la U1.4 corresponde a la versión previa a la separación del prompt de sistema.
 
 ## Protección de credenciales
 

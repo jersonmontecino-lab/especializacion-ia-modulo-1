@@ -1,0 +1,77 @@
+{
+  "clasificar": {
+    "exitos": 3,
+    "intentos": 3,
+    "detalle": [
+      {
+        "valido": true,
+        "datos": {
+          "categoria": "acceso",
+          "escalar": true
+        }
+      },
+      {
+        "valido": true,
+        "datos": {
+          "categoria": "acceso",
+          "escalar": true
+        }
+      },
+      {
+        "valido": true,
+        "datos": {
+          "categoria": "acceso",
+          "escalar": true
+        }
+      }
+    ]
+  },
+  "resumir": {
+    "exitos": 1,
+    "intentos": 3,
+    "detalle": [
+      {
+        "valido": false,
+        "error": "Se agotó el tiempo de espera sin recibir respuesta del servicio."
+      },
+      {
+        "valido": false,
+        "error": "Se agotó el tiempo de espera sin recibir respuesta del servicio."
+      },
+      {
+        "valido": true,
+        "datos": {
+          "resumen": "El usuario no dispone de conexión a internet.",
+          "intentos": 2
+        }
+      }
+    ]
+  },
+  "extraer": {
+    "exitos": 3,
+    "intentos": 3,
+    "detalle": [
+      {
+        "valido": true,
+        "datos": {
+          "codigo": 429,
+          "servicio": "portal de soporte"
+        }
+      },
+      {
+        "valido": true,
+        "datos": {
+          "codigo": 429,
+          "servicio": "portal de soporte"
+        }
+      },
+      {
+        "valido": true,
+        "datos": {
+          "codigo": 429,
+          "servicio": "portal de soporte"
+        }
+      }
+    ]
+  }
+}
