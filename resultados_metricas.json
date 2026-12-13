@@ -1,0 +1,162 @@
+[
+  {
+    "pregunta": "El despacho tarda 3 días hábiles. ¿Cuánto demora?",
+    "referencia": "El despacho tarda 3 días hábiles.",
+    "respuesta": "El despacho demora 3 días hábiles.",
+    "precision": 0.8333333333333334,
+    "cobertura": 0.8333333333333334,
+    "f1": 0.8333333333333334
+  },
+  {
+    "pregunta": "El pedido PED-1001 está en tránsito. ¿Dónde está mi pedido?",
+    "referencia": "El pedido PED-1001 está en tránsito.",
+    "respuesta": "El pedido PED-1001 está en tránsito.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "pregunta": "Los cambios se aceptan hasta 10 días después de la compra. ¿Qué plazo tengo para cambiar mi producto?",
+    "referencia": "Tienes 10 días desde la compra para cambiar el producto.",
+    "respuesta": "Tienes un plazo de 10 días después de la compra para realizar el cambio.",
+    "precision": 0.5,
+    "cobertura": 0.7,
+    "f1": 0.5833333333333334
+  },
+  {
+    "pregunta": "No hay despacho los domingos. ¿Puedo recibirlo el domingo?",
+    "referencia": "No se realizan entregas los domingos.",
+    "respuesta": "No, no hay despacho los domingos.",
+    "precision": 0.5,
+    "cobertura": 0.5,
+    "f1": 0.5
+  },
+  {
+    "pregunta": "Para recuperar la clave, usa el enlace Olvidé mi contraseña. ¿Cómo vuelvo a ingresar?",
+    "referencia": "Selecciona Olvidé mi contraseña para recuperar el acceso.",
+    "respuesta": "Usa el enlace Olvidé mi contraseña para recuperar la clave.",
+    "precision": 0.6,
+    "cobertura": 0.75,
+    "f1": 0.6666666666666665
+  },
+  {
+    "pregunta": "El retiro en tienda es gratis. ¿Cuánto cuesta retirar?",
+    "referencia": "El retiro en tienda es gratis.",
+    "respuesta": "El retiro en tienda es gratis.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "pregunta": "La tienda abre a las 10. ¿A qué hora abre?",
+    "referencia": "Abre a las 10.",
+    "respuesta": "La tienda abre a las 10.",
+    "precision": 0.6666666666666666,
+    "cobertura": 1.0,
+    "f1": 0.8
+  },
+  {
+    "pregunta": "El pedido PED-1002 está en preparación. ¿Ya salió?",
+    "referencia": "No, el pedido PED-1002 sigue en preparación.",
+    "respuesta": "No, el pedido PED-1002 aún está en preparación.",
+    "precision": 0.7777777777777778,
+    "cobertura": 0.875,
+    "f1": 0.823529411764706
+  },
+  {
+    "pregunta": "El pedido PED-1003 fue entregado. ¿Qué estado figura?",
+    "referencia": "El pedido PED-1003 fue entregado.",
+    "respuesta": "El estado del pedido PED-1003 es entregado.",
+    "precision": 0.625,
+    "cobertura": 0.8333333333333334,
+    "f1": 0.7142857142857143
+  },
+  {
+    "pregunta": "Solo aceptamos tarjetas. ¿Puedo pagar en efectivo?",
+    "referencia": "No aceptamos efectivo.",
+    "respuesta": "No, solo aceptamos tarjetas.",
+    "precision": 0.5,
+    "cobertura": 0.6666666666666666,
+    "f1": 0.5714285714285715
+  },
+  {
+    "pregunta": "El comprobante llega por correo. ¿Dónde busco la boleta?",
+    "referencia": "Revisa tu correo electrónico.",
+    "respuesta": "Debes buscar la boleta en tu correo electrónico.",
+    "precision": 0.375,
+    "cobertura": 0.75,
+    "f1": 0.5
+  },
+  {
+    "pregunta": "La garantía dura 6 meses. ¿Cuánto dura la garantía?",
+    "referencia": "La garantía dura 6 meses.",
+    "respuesta": "La garantía dura 6 meses.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "pregunta": "Se exige boleta y caja para cambiar el producto. ¿Qué debo llevar?",
+    "referencia": "Debes presentar la boleta y la caja.",
+    "respuesta": "Debes llevar la boleta y la caja del producto.",
+    "precision": 0.6666666666666666,
+    "cobertura": 0.8571428571428571,
+    "f1": 0.75
+  },
+  {
+    "pregunta": "El local cierra los feriados. ¿Puedo retirar un día feriado?",
+    "referencia": "No hay retiro en feriados.",
+    "respuesta": "No, no puedes retirar porque el local cierra los días feriados.",
+    "precision": 0.18181818181818182,
+    "cobertura": 0.4,
+    "f1": 0.25000000000000006
+  },
+  {
+    "pregunta": "El envío cuesta 3000 pesos. ¿Cuánto se paga por envío?",
+    "referencia": "El envío cuesta 3000 pesos.",
+    "respuesta": "Se pagan 3000 pesos por envío.",
+    "precision": 0.5,
+    "cobertura": 0.6,
+    "f1": 0.5454545454545454
+  },
+  {
+    "pregunta": "Solo se puede anular antes del despacho. ¿Puedo anular después del despacho?",
+    "referencia": "Después del despacho no se puede anular.",
+    "respuesta": "No, solo se puede anular antes del despacho.",
+    "precision": 0.75,
+    "cobertura": 0.8571428571428571,
+    "f1": 0.7999999999999999
+  },
+  {
+    "pregunta": "El reembolso tarda 5 días hábiles. ¿Cuándo recibiré el dinero?",
+    "referencia": "El reembolso tarda 5 días hábiles.",
+    "respuesta": "Recibirás el dinero en 5 días hábiles.",
+    "precision": 0.5714285714285714,
+    "cobertura": 0.6666666666666666,
+    "f1": 0.6153846153846153
+  },
+  {
+    "pregunta": "Para rastrear el envío se necesita el código del pedido. ¿Qué dato necesito?",
+    "referencia": "Necesitas el código del pedido.",
+    "respuesta": "Necesitas el código del pedido.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "pregunta": "El soporte atiende de lunes a viernes. ¿Atienden el sábado?",
+    "referencia": "No atendemos los sábados.",
+    "respuesta": "No, el soporte no atiende el sábado.",
+    "precision": 0.14285714285714285,
+    "cobertura": 0.25,
+    "f1": 0.18181818181818182
+  },
+  {
+    "pregunta": "El cupón vence el 30 de junio. ¿Hasta cuándo sirve?",
+    "referencia": "El cupón vence el 30 de junio.",
+    "respuesta": "El cupón sirve hasta el 30 de junio.",
+    "precision": 0.75,
+    "cobertura": 0.8571428571428571,
+    "f1": 0.7999999999999999
+  }
+]
