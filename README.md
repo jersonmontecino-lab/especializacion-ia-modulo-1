@@ -6,6 +6,16 @@ Desarrollo con IA Generativa.
 Incluye la configuración del entorno de Python y un módulo para consultar
 la API de Google Gemini, procesar su respuesta y manejar errores.
 
+## Gate 1 · Qué se puede comprobar
+
+La aplicación recibe una pregunta en la terminal y muestra la respuesta de Gemini. También permite probar tres tareas de soporte con datos de ejemplo.
+
+- [Consulta y manejo de errores](src/consumir_api.py)
+- [Recorrido de una pregunta](docs/flujo_gate1.png)
+- [Por qué se eligió el modelo](docs/decision-arquitectura.md)
+- [Resultados de las nueve consultas](prompts/registro_resultados.json)
+- [Prueba desde una instalación limpia](docs/ensayo_instalacion.md)
+
 ## Requisitos
 
 - Python instalado. Versión utilizada: 3.14.7.
@@ -36,7 +46,7 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-Si PowerShell bloquea la ejecución del script, permite su ejecución
+Si PowerShell bloquea la ejecución del archivo, permite su ejecución
 durante la sesión actual y vuelve a activar el entorno:
 
 ```powershell
@@ -187,14 +197,14 @@ no forman parte del repositorio.
 
 - [Consulta desde Python](docs/evidencia_consulta_python.png).
 - [Credencial inválida, entrada vacía y consulta exitosa](docs/evidencia_validaciones_python.png).
-- [Commit y sincronización final](docs/evidencia_commit_final_u13.png).
+- [Historial y sincronización de la unidad 1.3](docs/evidencia_commit_final_u13.png).
 
 ### Unidad 1.4
 
 - [Diagrama de la consulta y manejo de errores](docs/diagrama_arquitectura.png)
 - [Elección de modelo, tiempos medidos y costos](docs/decision-arquitectura.md)
 
-### Unidad 1.5 · Banco de prompts
+### Unidad 1.5 · Banco de instrucciones
 
 Desde la raíz del repositorio, con el entorno activado y la clave configurada, ejecuta:
 
@@ -202,11 +212,11 @@ Desde la raíz del repositorio, con el entorno activado y la clave configurada, 
 python -m prompts.test_consistencia
 ```
 
-El [banco](prompts/banco.py) clasifica, resume y extrae datos de solicitudes de soporte. El [script](prompts/test_consistencia.py) realiza nueve llamadas reales y reemplaza el [registro de resultados](prompts/registro_resultados.json). Puede consumir cuota. Comprueba que cada salida sea un objeto JSON con las claves y tipos requeridos. Esta prueba mide estructura, no garantiza exactitud semántica.
+El [banco de instrucciones](prompts/banco.py) clasifica, resume y extrae datos de solicitudes de soporte. El [programa de prueba](prompts/test_consistencia.py) realiza nueve llamadas reales y reemplaza el [registro de resultados](prompts/registro_resultados.json). Puede consumir cuota. Comprueba que cada salida sea un objeto JSON con las claves y tipos requeridos. Esta prueba mide estructura, no garantiza exactitud semántica.
 
-En el [primer ensayo](prompts/registro_inicial.json) hubo dos tiempos de espera al resumir. Aclaré que el campo `intentos` es una cantidad entera y repetí las nueve consultas. El segundo ensayo obtuvo 3/3 por tarea. La comparación no permite atribuir la mejora de disponibilidad al cambio del prompt.
+En el [primer ensayo](prompts/registro_inicial.json) hubo dos tiempos de espera al resumir. Aclaré que el campo `intentos` es una cantidad entera y repetí las nueve consultas. El segundo ensayo obtuvo 3/3 por tarea. La comparación no permite atribuir la mejora de disponibilidad al cambio de instrucciones.
 
-El [flujo actualizado](docs/flujo_gate1.png) ubica la autenticación en `enviar_peticion`. El diagrama de la U1.4 corresponde a la versión previa a la separación del prompt de sistema.
+El [flujo actualizado](docs/flujo_gate1.png) ubica la autenticación en `enviar_peticion`. El diagrama de la U1.4 corresponde a la versión previa a la separación de las instrucciones del sistema.
 
 ## Protección de credenciales
 
