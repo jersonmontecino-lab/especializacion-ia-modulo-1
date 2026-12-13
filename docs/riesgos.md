@@ -23,3 +23,11 @@ Ante un riesgo alto se debe suspender la respuesta afectada y pedir revisión a 
 Para probar la pausa ejecuta `python supervision.py`. Solo escribir SI permite continuar con la revisión. Cualquier otra respuesta la rechaza. Las pruebas de [test_gate2.py](../test_gate2.py) comprueban además que el flujo queda pendiente sin una decisión y que dos consultas tienen trazas distintas.
 
 Los filtros de texto cubren los ejemplos probados. Una frase distinta puede evadirlos o activar un bloqueo injustificado. Una cita válida tampoco demuestra que cada dato de la respuesta sea correcto. Para pedidos reales se requiere control de acceso y una segunda revisión de los casos sensibles.
+
+## Supervisión del bloque 32
+
+Ejecuta `python registro_prompts.py` para comparar las huellas de las dos versiones. Después ejecuta `python grafo_supervision.py`. El flujo se detiene antes de aplicar la segunda versión. Escribir SI la activa en la sesión de prueba. Otra respuesta conserva la primera. El ejercicio no cambia la configuración de producción.
+
+Con `python matriz_riesgos.py` se calcula la probabilidad por el impacto, ambos de 1 a 5. Las seis filas cambian de categoría al mover alguno de los valores un punto. Conviene revisarlas con otra persona, empezando por las cuatro de nivel alto. Los controles humanos de la tabla son el procedimiento propuesto para el equipo.
+
+La prueba `python -m pytest test_supervision_prompt.py -q` comprueba las huellas, la pausa y los caminos de aprobación y rechazo en sesiones distintas.
