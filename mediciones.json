@@ -1,0 +1,99 @@
+[
+  {
+    "pregunta": "¿Cuánto demora el envío?",
+    "k": 1,
+    "ids": [
+      "despacho-0"
+    ],
+    "precision": 1.0,
+    "cobertura": 1.0
+  },
+  {
+    "pregunta": "¿Cuánto demora el envío?",
+    "k": 2,
+    "ids": [
+      "despacho-0",
+      "cambios-0"
+    ],
+    "precision": 0.5,
+    "cobertura": 1.0
+  },
+  {
+    "pregunta": "¿Puedo cambiar mi compra después de cinco días?",
+    "k": 1,
+    "ids": [
+      "cambios-0"
+    ],
+    "precision": 1.0,
+    "cobertura": 1.0
+  },
+  {
+    "pregunta": "¿Puedo cambiar mi compra después de cinco días?",
+    "k": 2,
+    "ids": [
+      "cambios-0",
+      "despacho-0"
+    ],
+    "precision": 0.5,
+    "cobertura": 1.0
+  },
+  {
+    "pregunta": "Olvidé mi clave, ¿cómo ingreso?",
+    "k": 1,
+    "ids": [
+      "acceso-0"
+    ],
+    "precision": 1.0,
+    "cobertura": 1.0
+  },
+  {
+    "pregunta": "Olvidé mi clave, ¿cómo ingreso?",
+    "k": 2,
+    "ids": [
+      "acceso-0",
+      "cambios-0"
+    ],
+    "precision": 0.5,
+    "cobertura": 1.0
+  },
+  {
+    "pregunta": "¿Qué plazo tengo para cambios y cuánto demora la entrega?",
+    "k": 1,
+    "ids": [
+      "cambios-0"
+    ],
+    "precision": 1.0,
+    "cobertura": 0.5
+  },
+  {
+    "pregunta": "¿Qué plazo tengo para cambios y cuánto demora la entrega?",
+    "k": 2,
+    "ids": [
+      "cambios-0",
+      "despacho-0"
+    ],
+    "precision": 1.0,
+    "cobertura": 1.0
+  },
+  {
+    "respuesta": "Puedes solicitar un cambio dentro de los 10 días posteriores a la compra [cambios.txt]. Sobre el plazo de entrega: Sin información.",
+    "fuentes": [
+      "cambios.txt"
+    ],
+    "k": 1,
+    "busqueda_s": 6.917,
+    "generacion_s": 6.914,
+    "costo_generacion_usd": 0.000268
+  },
+  {
+    "respuesta": "El plazo para solicitar cambios es de 10 días posteriores a la compra [cambios.txt]. La entrega demora 3 días hábiles desde la confirmación de compra [despacho.txt].",
+    "fuentes": [
+      "cambios.txt",
+      "despacho.txt"
+    ],
+    "k": 2,
+    "busqueda_s": 6.071,
+    "generacion_s": 5.61,
+    "costo_generacion_usd": 0.00028925
+  }
+]
