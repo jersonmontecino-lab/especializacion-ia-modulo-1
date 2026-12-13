@@ -27,7 +27,7 @@ Esta demostración usa el manual local sin credenciales. Para instalar en Python
 | 2.7 | [Supervisión de versiones](grafo_supervision.py) | [Matriz y pruebas](docs/riesgos.md) |
 | Gate 2 | Consulta con dos fuentes | [Ejecución y comprobaciones](docs/gate2.md) |
 | 3.1 | Diseño y planificación | [Requisitos y criterios de aceptación](docs/diseno.md) |
-| 3.2 | Pruebas por HTTP | [Ocho respuestas verificadas](docs/demo_respaldo.md) |
+| 3.2 | Pruebas por HTTP | [Diez casos y dos fallos controlados](docs/control_api.md) |
 | 3.3 | Interfaz y contenedores | [Instalación y estado de Docker](docs/despliegue.md) |
 | 3.4 | Integración local | [Resultados de doce consultas por la interfaz](docs/ejecucion_local.json) |
 | 3.5 | Validación y riesgos | [Matriz de pruebas](docs/calidad.md) |
