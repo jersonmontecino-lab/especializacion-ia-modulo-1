@@ -23,3 +23,11 @@ El clasificador reconoce frases concretas. Por ejemplo, «quiero otro producto»
 Desde la raíz del proyecto, ejecuta `python cadena.py` y escribe una de las preguntas. Para comprobar las tres rutas y los errores sin llamar a Gemini ejecuta `python -m pytest test_cadena.py -v`.
 
 [Ver el código](../cadena.py) · [Ver las pruebas](../test_cadena.py)
+
+## Verificación de la unidad 2.3
+
+El ejercicio de [enrutamiento](../enrutamiento.py) amplía la primera cadena. Distingue entre queja, consulta de despacho y un mensaje que necesita aclaración. Cada ruta tiene una instrucción propia.
+
+Ejecuta `python enrutamiento.py` para conversar con el modelo. Para verificar las rutas sin usar la clave ejecuta `python -m pytest test_orquestacion.py -q`.
+
+Las siete pruebas cubren las tres rutas, las mayúsculas y espacios en la categoría, una queja cuando falla el servicio, un error de clasificación y un mensaje vacío. Al fallar la ruta de queja se pide el código del pedido. Si falla la clasificación se registra el tipo de error y se propone volver a intentar.
