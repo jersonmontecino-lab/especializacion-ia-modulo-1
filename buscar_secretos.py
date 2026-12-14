@@ -7,6 +7,8 @@ if __name__ == "__main__":
     pendientes = []
     for nombre in filter(None, archivos):
         ruta = Path(nombre)
+        if ruta.is_dir():  # un submódulo: tiene su propio buscar_secretos.py
+            continue
         if ruta.name == ".env" or re.search(rb"AIza[\w-]{35}|ghp_[a-zA-Z0-9]{36}|-{5}BEGIN PRIVATE KEY-{5}", ruta.read_bytes()):
             pendientes.append(nombre)
     if pendientes:

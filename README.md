@@ -8,6 +8,41 @@ El asistente responde consultas sobre despachos, cambios y acceso. Usa dos pedid
 
 La ejecución local cumplió los doce escenarios de la interfaz. El informe detalla las tres revisiones pendientes y la demostración en vivo.
 
+## Proyecto propio: cotizador Fix Master
+
+El mismo método de los tres módulos, aplicado a un caso real: un cotizador de obras para una empresa de construcción y reparación. Arma partidas por sistema constructivo, calcula materiales, busca precios en tiendas, redacta la cotización con el formato de la empresa y responde preguntas sobre su manual. Usa FastAPI, RAG, Docker y el modelo simulado sin credenciales, con datos ficticios.
+
+[Abrir el cotizador en GitHub](https://github.com/jersonmontecino-lab/fix-master-cotizador) · [Guía de ejecución](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/02b0ab94b9488ddbff09778a5678ca4f41a8394d/docs/evaluacion.md) · [Presentación](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/02b0ab94b9488ddbff09778a5678ca4f41a8394d/docs/presentacion_defensa.pptx) · [Informe del Gate 3](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/02b0ab94b9488ddbff09778a5678ca4f41a8394d/docs/gate3.md)
+
+El verificador local del cotizador obtuvo 99,4 de 100 con Docker. La prueba utilizó precios y modelo simulados. La calificación oficial corresponde al evaluador.
+
+### Cómo probar los dos proyectos en paralelo
+
+Con Docker Desktop iniciado, abre PowerShell en una carpeta vacía y ejecuta
+
+~~~powershell
+git clone --recurse-submodules https://github.com/jersonmontecino-lab/especializacion-ia-modulo-1.git
+Set-Location especializacion-ia-modulo-1
+docker compose up -d --build --wait
+Set-Location proyecto-propio/fix-master-cotizador
+$env:MODELO = 'simulado'
+$env:PRECIOS = 'simulado'
+$env:ANTHROPIC_API_KEY = ''
+$env:PUERTO_API = '8030'
+$env:PUERTO_INTERFAZ = '8090'
+docker compose up -d --build --wait
+~~~
+
+Abre el asistente en http://127.0.0.1:8080 y consulta el estado de PED-1001. En el cotizador, abre http://127.0.0.1:8090 y pregunta al manual cómo se paga el trabajo. La respuesta debe citar las condiciones de pago.
+
+Para cerrar ambos servicios desde la misma terminal, ejecuta
+
+~~~powershell
+docker compose down
+Set-Location ../..
+docker compose down
+~~~
+
 ## Cómo probar la aplicación
 
 1. Con Docker Desktop en ejecución, abre una terminal en la raíz del proyecto y ejecuta `docker compose up -d --build --wait`.

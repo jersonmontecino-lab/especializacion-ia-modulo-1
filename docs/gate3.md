@@ -2,15 +2,15 @@
 
 Pendiente de revisión
 
-2026-12-13T18:17:23.130405+00:00
+2026-12-14T01:02:39.337679+00:00
 
 ## Verificación
 
-- PASA · Pruebas. 90 pruebas superadas, una advertencia en 2.63s
-- PASA · Pruebas parciales. 23 pruebas superadas en 0.52s
+- PASA · Pruebas. 90 pruebas superadas, una advertencia en 2.20s
+- PASA · Pruebas parciales. 23 pruebas superadas en 0.51s
 - PASA · Ejemplos de API. Sin mensajes de error
 - PASA · Guion. Tiempo estimado con dos minutos de demostración: 318 segundos.
-- PASA · Respaldo. 8 de 8 comprobaciones cumplidas en 1.24 segundos de ejecución automática.
+- PASA · Respaldo. 8 de 8 comprobaciones cumplidas en 1.26 segundos de ejecución automática.
 - PASA · Configuración. Sin mensajes de error
 - PASA · Matriz. 6 de 6 controles de la matriz
 - PASA · Riesgos. Pasaron las seis comprobaciones.

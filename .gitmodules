@@ -1,0 +1,4 @@
+[submodule "proyecto-propio/fix-master-cotizador"]
+	path = proyecto-propio/fix-master-cotizador
+	url = https://github.com/jersonmontecino-lab/fix-master-cotizador.git
+	branch = main
