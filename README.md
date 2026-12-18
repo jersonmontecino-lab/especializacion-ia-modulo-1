@@ -4,13 +4,16 @@ El asistente responde consultas sobre despachos, cambios y acceso. Usa dos pedid
 
 ## Gate 3
 
-**[Ver la demostración de Fix Master · 1 minuto](https://raw.githubusercontent.com/jersonmontecino-lab/fix-master-cotizador/0c3673b6207cd8b91de42cdfc6e598161df3898d/docs/demostracion-fix-master-60s.mp4)** · [Descargar el MP4](https://github.com/jersonmontecino-lab/fix-master-cotizador/raw/0c3673b6207cd8b91de42cdfc6e598161df3898d/docs/demostracion-fix-master-60s.mp4)
+**[Ver el video de Fix Master (1 minuto)](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/0c3673b6207cd8b91de42cdfc6e598161df3898d/docs/demostracion-fix-master-60s.mp4)** · [Descargar el MP4](https://github.com/jersonmontecino-lab/fix-master-cotizador/raw/0c3673b6207cd8b91de42cdfc6e598161df3898d/docs/demostracion-fix-master-60s.mp4)
 
-En el proyecto propio muestro cómo preparar un presupuesto, revisar las partidas y generar el PDF para el cliente. También muestro qué pasa si falta la clave del modelo.
+El video recorre la creación de un presupuesto: ingresar el trabajo, revisar las partidas y generar el PDF para el cliente. También muestra qué ocurre si falta la clave del modelo.
 
-[Informe y salida del verificador con Docker](docs/gate3.md) · [Presentación ejecutiva](docs/presentacion.pptx) · [Guion de defensa](docs/defensa.md)
+| Entregable | Evidencia para revisar |
+|---|---|
+| **Fix Master · Proyecto propio** | [Guía de ejecución con Docker](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/660b74ca54e9a4d1f5fb5d7001b765b2c13560c3/docs/evaluacion.md) · [Informe de verificación](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/660b74ca54e9a4d1f5fb5d7001b765b2c13560c3/docs/gate3.md) · [Presentación de defensa](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/660b74ca54e9a4d1f5fb5d7001b765b2c13560c3/docs/presentacion_defensa.pptx) |
+| **Asistente de soporte · Proyecto del curso** | [Informe y salida del verificador con Docker](docs/gate3.md) · [Presentación ejecutiva](docs/presentacion.pptx) · [Guion de defensa](docs/defensa.md) |
 
-La ejecución local cumplió los doce escenarios de la interfaz. El informe detalla las tres revisiones pendientes y la demostración en vivo.
+Para reproducir la demo sin claves de API, sigue las [instrucciones para ejecutar ambos proyectos con Docker](#cómo-probar-los-dos-proyectos-en-paralelo). Los resultados locales no sustituyen la evaluación oficial: el asistente de soporte pasó los 12 casos de interfaz y el informe identifica las revisiones todavía pendientes.
 
 ## Proyecto propio: cotizador Fix Master
 
