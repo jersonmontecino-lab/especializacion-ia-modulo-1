@@ -4,6 +4,10 @@ El asistente responde consultas sobre despachos, cambios y acceso. Usa dos pedid
 
 ## Gate 3
 
+**[Ver la demostración de Fix Master · 1 minuto](https://raw.githubusercontent.com/jersonmontecino-lab/fix-master-cotizador/0c3673b6207cd8b91de42cdfc6e598161df3898d/docs/demostracion-fix-master-60s.mp4)** · [Descargar el MP4](https://github.com/jersonmontecino-lab/fix-master-cotizador/raw/0c3673b6207cd8b91de42cdfc6e598161df3898d/docs/demostracion-fix-master-60s.mp4)
+
+En el proyecto propio muestro cómo preparar un presupuesto, revisar las partidas y generar el PDF para el cliente. También muestro qué pasa si falta la clave del modelo.
+
 [Informe y salida del verificador con Docker](docs/gate3.md) · [Presentación ejecutiva](docs/presentacion.pptx) · [Guion de defensa](docs/defensa.md)
 
 La ejecución local cumplió los doce escenarios de la interfaz. El informe detalla las tres revisiones pendientes y la demostración en vivo.
@@ -12,7 +16,7 @@ La ejecución local cumplió los doce escenarios de la interfaz. El informe deta
 
 El mismo método de los tres módulos, aplicado a un caso real: un cotizador de obras para una empresa de construcción y reparación. Arma partidas por sistema constructivo, calcula materiales, busca precios en tiendas, redacta la cotización con el formato de la empresa y responde preguntas sobre su manual. Usa FastAPI, RAG, Docker y el modelo simulado sin credenciales, con datos ficticios.
 
-[Abrir el cotizador en GitHub](https://github.com/jersonmontecino-lab/fix-master-cotizador) · [Guía de ejecución](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/02b0ab94b9488ddbff09778a5678ca4f41a8394d/docs/evaluacion.md) · [Presentación](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/02b0ab94b9488ddbff09778a5678ca4f41a8394d/docs/presentacion_defensa.pptx) · [Informe del Gate 3](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/02b0ab94b9488ddbff09778a5678ca4f41a8394d/docs/gate3.md)
+[Abrir el cotizador en GitHub](https://github.com/jersonmontecino-lab/fix-master-cotizador) · [Guía de ejecución](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/660b74ca54e9a4d1f5fb5d7001b765b2c13560c3/docs/evaluacion.md) · [Presentación](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/660b74ca54e9a4d1f5fb5d7001b765b2c13560c3/docs/presentacion_defensa.pptx) · [Informe del Gate 3](https://github.com/jersonmontecino-lab/fix-master-cotizador/blob/660b74ca54e9a4d1f5fb5d7001b765b2c13560c3/docs/gate3.md)
 
 El verificador local del cotizador obtuvo 99,4 de 100 con Docker. La prueba utilizó precios y modelo simulados. La calificación oficial corresponde al evaluador.
 
